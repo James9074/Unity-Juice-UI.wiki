@@ -3,7 +3,7 @@ Juice Docs
 
 Note that _several_ args in these methods are optional. I'll update these docs later - this is more or less a quick view into what's in Juice currently. To be honest I use `Juice.Instance.Delay()` _way too often_, it's low-key the most useful thing in here.
 
-<div class="toc"><ul><li><a href="#ui" smoothhashscroll="">UI</a><ul><li><a href="#blink" smoothhashscroll="">Blink</a></li><li><a href="#fadegroup" smoothhashscroll="">FadeGroup</a></li><li><a href="#fadeinsprite" smoothhashscroll="">FadeInSprite</a></li><li><a href="#fadeoutsprite" smoothhashscroll="">FadeOutSprite</a></li><li><a href="#fadesprite" smoothhashscroll="">FadeSprite</a></li><li><a href="#fillimage" smoothhashscroll="">FillImage</a></li><li><a href="#lerpspritecolor" smoothhashscroll="">LerpSpriteColor</a></li><li><a href="#stretch" smoothhashscroll="">Stretch</a></li><li><a href="#tween" smoothhashscroll="">Tween</a></li><li><a href="#moveslider" smoothhashscroll="">MoveSlider</a></li><li><a href="#numbercounter" smoothhashscroll="">NumberCounter</a></li><li><a href="#pulsegroup" smoothhashscroll="">PulseGroup</a></li><li><a href="#resizelayoutelement" smoothhashscroll="">ResizeLayoutElement</a></li></ul></li><li><a href="#utilities" smoothhashscroll="">Utilities</a><ul><li><a href="#delay" smoothhashscroll="">Delay</a></li><li><a href="#fadevolume" smoothhashscroll="">FadeVolume</a></li><li><a href="#lerpmaterialproptery" smoothhashscroll="">LerpMaterialProptery</a></li></ul></li><li><a href="#transforms" smoothhashscroll="">Transforms</a><ul><li><a href="#applyforce" smoothhashscroll="">ApplyForce</a></li><li><a href="#moveto" smoothhashscroll="">MoveTo</a></li><li><a href="#rotate" smoothhashscroll="">Rotate</a></li><li><a href="#scale" smoothhashscroll="">Scale</a></li><li><a href="#spin" smoothhashscroll="">Spin</a></li></ul></li></ul></div>
+<div class="toc"><ul><li><a href="#ui" smoothhashscroll="">UI</a><ul><li><a href="#blink" smoothhashscroll="">Blink</a></li><li><a href="#fadegroup" smoothhashscroll="">FadeGroup</a></li><li><a href="#fadeinsprite" smoothhashscroll="">FadeInSprite</a></li><li><a href="#fadeoutsprite" smoothhashscroll="">FadeOutSprite</a></li><li><a href="#fadesprite" smoothhashscroll="">FadeSprite</a></li><li><a href="#fillimage" smoothhashscroll="">FillImage</a></li><li><a href="#lerpspritecolor" smoothhashscroll="">LerpSpriteColor</a></li><li><a href="#stretch" smoothhashscroll="">Stretch</a></li><li><a href="#tween" smoothhashscroll="">Tween</a></li><li><a href="#moveslider" smoothhashscroll="">MoveSlider</a></li><li><a href="#numbercounter" smoothhashscroll="">NumberCounter</a></li><li><a href="#pulsegroup" smoothhashscroll="">PulseGroup</a></li><li><a href="#resizelayoutelement" smoothhashscroll="">ResizeLayoutElement</a></li><li><a href="#rotate" smoothhashscroll="">Rotate</a></li></ul></li><li><a href="#utilities" smoothhashscroll="">Utilities</a><ul><li><a href="#delay" smoothhashscroll="">Delay</a></li><li><a href="#fadevolume" smoothhashscroll="">FadeVolume</a></li><li><a href="#lerpmaterialproptery" smoothhashscroll="">LerpMaterialProptery</a></li></ul></li><li><a href="#transforms" smoothhashscroll="">Transforms</a><ul><li><a href="#applyforce" smoothhashscroll="">ApplyForce</a></li><li><a href="#moveto" smoothhashscroll="">MoveTo</a></li><li><a href="#scale" smoothhashscroll="">Scale</a></li><li><a href="#spin" smoothhashscroll="">Spin</a></li></ul></li></ul></div>
 
 # UI
 
@@ -184,6 +184,21 @@ Currently used to resize a Unity UI LayoutElement Vertically.
 | aCurve | *UnityEngine.AnimationCurve*<br>How should it look? |
 | aCallback | *System.Action*<br>What should happen after we're done, if anything? |
 
+## Rotate
+
+> _Usage: Rotate(aRect, aTime, aRotationAmount, aDirection, aCurve, aCallback)_
+
+Rotates the object a number of degrees in a specified direction.
+
+| Name | Description |
+| ---- | ----------- |
+| aRect | *UnityEngine.RectTransform*<br>The RectTransform to be rotated |
+| aTime | *System.Single*<br>The time it should take to complete |
+| aRotationAmount | *UnityEngine.Vector3*<br>In how many euler angles to rotate |
+| aDirection | *System.Int32*<br>should we rotate positive or negative (i.e., right or left) |
+| aCurve | *UnityEngine.AnimationCurve*<br>How should the animation look? |
+| aCallback | *System.Action*<br>Should anything happen after we finish? |
+
 # Utilities
 
 ## Delay
@@ -261,21 +276,6 @@ Moves a transform to any given position over a specified time
 | aLocalPos | *System.Boolean*<br>Should we use transform.localPosition? If false, this will use transform.position. |
 | aCurve | *UnityEngine.AnimationCurve*<br>How should it look? |
 | aCallback | *System.Action*<br>What should happen after we're done, if anything? |
-
-## Rotate
-
-> _Usage: Rotate(aRect, aTime, aRotationAmount, aDirection, aCurve, aCallback)_
-
-Rotates the object a number of degrees in a specified direction.
-
-| Name | Description |
-| ---- | ----------- |
-| aRect | *UnityEngine.RectTransform*<br>The RectTransform to be rotated |
-| aTime | *System.Single*<br>The time it should take to complete |
-| aRotationAmount | *UnityEngine.Vector3*<br>In how many euler angles to rotate |
-| aDirection | *System.Int32*<br>should we rotate positive or negative (i.e., right or left) |
-| aCurve | *UnityEngine.AnimationCurve*<br>How should the animation look? |
-| aCallback | *System.Action*<br>Should anything happen after we finish? |
 
 ## Scale
 
